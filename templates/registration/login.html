@@ -1,0 +1,110 @@
+{% extends "food/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="login-page-wrapper">
+
+    <section class="login-page">
+
+        <div class="login-card">
+            <h2 class="login-title hero-heading">Login</h2>
+            <a class="signup-link" href="{% url 'signup' %}">Create one here.</a>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <label for="id_username" class="login-label">Username</label>
+                {{ form.username }}
+
+                <label for="id_password" class="login-label">Password</label>
+                {{ form.password }}
+
+                <button type="submit" class="login-btn">Login</button>
+            </form>
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock content %}
+
+{% block extra_css %}
+<style>
+
+    .login-page {
+        width: 100%;
+        min-height: 100vh;
+        background: url("{% static 'images/cn_tower.jpg' %}") no-repeat center center / cover;
+        display: flex;
+        justify-content: flex-start;
+        align-items: flex-start;
+        padding: 40px;
+    }
+
+    .login-page-wrapper {
+        min-height: calc(100vh - 120px); 
+        display: flex;
+        justify-content: flex-start;
+        align-items: flex-start;
+    }
+
+    footer {
+        position: relative !important;
+    }
+
+    .login-card {
+        width: 420px;
+        background: rgba(0, 0, 0, 0.75);
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+        color: white;
+    }
+
+    .login-title {
+        font-size: 2.2rem;
+        margin-bottom: 10px;
+        text-align: left;
+        color: #f8c12d;
+    }
+
+    .signup-link {
+        color: #f8c12d;
+        font-size: 1rem;
+        display: inline-block;
+        margin-bottom: 25px;
+    }
+
+    .login-label {
+        margin-top: 15px;
+        font-size: 1.1rem;
+        display: block;
+        color: white;
+    }
+
+    .login-card input {
+        width: 100%;
+        padding: 14px;
+        margin-top: 5px;
+        margin-bottom: 15px;
+        font-size: 1rem;
+        border-radius: 10px;
+        border: none;
+        background: #e8f0fe;
+    }
+
+    .login-btn {
+        width: 100%;
+        padding: 16px;
+        background: #f8c12d;
+        border: none;
+        border-radius: 12px;
+        font-size: 1.3rem;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+</style>
+{% endblock extra_css %}

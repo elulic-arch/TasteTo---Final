@@ -1,0 +1,117 @@
+{% extends "food/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-content">
+     <h1 class="hero-heading">Welcome to TasteTo</h1>
+     <p>Discover Toronto's most iconic tastes across the city.</p>
+    </div>
+</section>
+
+<section class="section-background">
+
+    <h2 class="section-title">Toronto Street Eats</h2>
+    <div class="section-divider">───── ✦ ─────</div>
+    <p class="section-subtitle">Bold flavours inspired by Toronto's cultural streets.</p>
+
+    <div class="card-grid">
+
+        <div class="card">
+            <img src="{% static 'images/kensington_streetfood.jpg' %}" alt="Street Food Kensington">
+            <p>Kensington's bustling street food scene — vibrant, colourful, unforgettable.</p>
+        </div>
+
+        <div class="card">
+            <img src="{% static 'images/streetfood_brisket.jpg' %}" alt="Brisket">
+            <p>Slow-smoked brisket carved by hand — rich, bold, full of character.</p>
+        </div>
+
+        <div class="card">
+            <img src="{% static 'images/chinatown_meat.jpg' %}" alt="Chinatown Market">
+            <p>Iconic Chinatown stalls serving sizzling flavours and cultural classics.</p>
+        </div>
+
+        <div class="card">
+            <img src="{% static 'images/streetfood_chicken.jpg' %}" alt="Street Food Chicken">
+            <p>Flame-grilled street chicken — smoky, juicy, and packed with flavour.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="section-background">
+
+    <h2 class="section-title">Fresh Market Finds</h2>
+    <div class="section-divider">───── ✦ ─────</div>
+    <p class="section-subtitle">Colourful ingredients from local growers and markets.</p>
+
+    <div class="card-grid">
+
+        <div class="card">
+            <img src="{% static 'images/produce_market.jpg' %}" alt="Produce Market">
+            <p>Bright and seasonal produce — the heartbeat of Toronto’s markets.</p>
+        </div>
+
+        <div class="card">
+            <img src="{% static 'images/kensington_produce.jpg' %}" alt="Kensington Produce">
+            <p>Kensington's rainbow of fresh fruits and vegetables — locally sourced.</p>
+        </div>
+
+        <div class="card">
+            <img src="{% static 'images/herbs_market.jpg' %}" alt="Herbs Market">
+            <p>Vibrant herbs adding aroma, depth, and freshness to every dish.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="section-background">
+
+    <h2 class="section-title">Artisan Baked Goods</h2>
+    <div class="section-divider">───── ✦ ─────</div>
+    <p class="section-subtitle">Handcrafted flavours from Toronto’s finest bakers.</p>
+
+    <div class="card-grid">
+
+        <div class="card">
+            <img src="{% static 'images/pastries_bakery.jpg' %}" alt="Pastries">
+            <p>Hand-crafted pastries — golden, flaky, and baked to perfection.</p>
+        </div>
+
+        <div class="card">
+            <img src="{% static 'images/pastries_artisian.jpg' %}" alt="Artisan Pastries">
+            <p>Colourful artisan treats that blend creativity with tradition.</p>
+        </div>
+
+        <div class="card">
+            <img src="{% static 'images/bread_basket.jpg' %}" alt="Bread Basket">
+            <p>Warm, rustic breads that celebrate the art of slow baking.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="section-background">
+
+    <h2 class="section-title">Coffee, Tea & Local Flavours</h2>
+    <div class="section-divider">───── ✦ ─────</div>
+    <p class="section-subtitle">Warm and aromatic drinks crafted by local artisans.</p>
+
+    <div class="card-grid">
+
+        <div class="card">
+            <img src="{% static 'images/coffee_market.jpg' %}" alt="Coffee Market">
+            <p>Artisan coffee aromas that awaken the senses.</p>
+        </div>
+
+        <div class="card">
+            <img src="{% static 'images/teas_market.jpg' %}" alt="Tea Market">
+            <p>Fine teas and botanicals — calming, fragrant, beautifully brewed.</p>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

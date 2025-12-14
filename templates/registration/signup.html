@@ -1,0 +1,56 @@
+{% extends "food/base.html" %}
+{% load static %}
+
+{% block content %}
+{% block extra_css %}
+<style>
+
+    body {
+        background: url("{% static 'images/toronto_night.jpg' %}") no-repeat center center fixed;
+        background-size: cover;
+    }
+</style>
+{% endblock %}
+
+<div class="auth-page signup-page">
+    <div class="auth-card">
+
+        <h1 class="auth-title">Create your TasteTo account</h1>
+        <p class="auth-subtitle">
+            Join TasteTo to save your favourite markets, bakeries, and late-night eats across Toronto.
+        </p>
+
+        <form method="post" class="auth-form">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+
+           <div class="form-row auth-field">
+
+                {{ form.username.label_tag }}
+                {{ form.username }}
+                {{ form.username.errors }}
+            </div>
+
+          <div class="form-row auth-field">
+
+                {{ form.password1.label_tag }}
+                {{ form.password1 }}
+                {{ form.password1.errors }}
+            </div>
+
+          <div class="form-row auth-field">
+  
+                {{ form.password2.label_tag }}
+                {{ form.password2 }}
+                {{ form.password2.errors }}
+            </div>
+        <button type="submit" class="signup-btn">Sign Up</button>
+    </form>
+
+        <p class="auth-switch">
+            Already have an account?
+            <a href="{% url 'login' %}">Sign in here.</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

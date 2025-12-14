@@ -1,0 +1,45 @@
+{% extends "food/base.html" %}
+
+{% block content %}
+
+<div class="delete-box">
+
+    <h1>Delete {{ object.name }}?</h1>
+    <p>Are you sure you want to remove this place?</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn-danger">
+            Delete
+        </button>
+    </form>
+
+    <a href="{% url 'place_list' %}" class="btn-grey">
+        Cancel
+    </a>
+
+</div>
+
+<style>
+.delete-box {
+    width: 500px;
+    margin: auto;
+    padding: 2rem;
+    background: var(--charcoal-light);
+    border-radius: 12px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+}
+.delete-box h1 {
+    color: var(--gold);
+}
+form {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+</style>
+
+{% endblock %}

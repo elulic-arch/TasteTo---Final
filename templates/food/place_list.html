@@ -1,0 +1,41 @@
+{% extends "food/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="explore-hero">
+    <div class="explore-hero-inner">
+      <h1 class="hero-heading">Explore Local Eats</h1>
+         <p class="section-subtitle">Discover and share Toronto's favourite spots across the city.</p>
+         <a href="{% url 'place_create' %}" class="hero-btn">
+            + Add New Place
+        </a>
+    </div>
+</div>
+
+<div class="explore-body">
+    <div class="places-grid">
+        {% for place in places %}
+            <div class="place-card">
+                {% if place.image %}
+                    <img src="{{ place.image.url }}" alt="{{ place.name }}">
+                {% else %}
+                    <img src="{% static 'images/placeholder_food.jpg' %}" alt="{{ place.name }}">
+                {% endif %}
+
+                <h2>{{ place.name }}</h2>
+                <p>{{ place.description|truncatewords:20 }}</p>
+
+                <div class="card-actions">
+                    <a href="{% url 'place_detail' place.pk %}" class="btn-view">View</a>
+                    <a href="{% url 'place_update' place.pk %}" class="btn-edit">Edit</a>
+                    <a href="{% url 'place_delete' place.pk %}" class="btn-delete">Delete</a>
+                </div>
+            </div>
+        {% empty %}
+            <p class="empty-message">No places added yet — be the first to add one!</p>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

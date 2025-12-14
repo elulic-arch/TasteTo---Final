@@ -1,0 +1,65 @@
+{% extends "food/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="add-place-bg"></div>
+
+<div class="add-place-page-content">
+    <div class="form-container">
+
+        <h1 class="hero-title">
+            {% if object %}
+                Edit Place
+            {% else %}
+                Add a New Place
+            {% endif %}
+        </h1>
+
+        <p class="form-subtitle">
+            Tell us about a favourite Toronto spot — a bakery, market, café, or street vendor.
+        </p>
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="form-row">
+                <label>Name</label>
+                {{ form.name }}
+            </div>
+
+            <div class="form-row">
+                <label>Description</label>
+                {{ form.description }}
+            </div>
+
+            <div class="form-row">
+                <label>Address</label>
+                {{ form.address }}
+            </div>
+
+            <div class="form-row">
+                <label>Website</label>
+                {{ form.website }}
+            </div>
+
+            <div class="form-row">
+                <label>Upload Image</label>
+                {{ form.image }}
+            </div>
+
+            <div class="form-actions">
+                <button class="btn-gold" type="submit">
+                    {% if object %}Update{% else %}Save{% endif %}
+                </button>
+
+                <a class="btn-grey" href="{% url 'place_list' %}">Cancel</a>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}
